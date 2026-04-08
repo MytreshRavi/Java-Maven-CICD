@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub - Food Delivery App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">🍕 FoodHub</div>
+            <div class="nav-menu">
+                <a href="#restaurants" class="nav-link">Restaurants</a>
+                <a href="#cart" class="nav-link" onclick="showCart()">🛒 Cart <span id="cart-count" class="cart-count">0</span></a>
+                <a href="#orders" class="nav-link" onclick="showOrders()">📦 Orders</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Order Food Online</h1>
+            <p>Fast delivery • Quality assured • Great prices</p>
+            <input type="text" id="search-input" class="search-box" placeholder="Search restaurants or food...">
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Restaurants Section -->
+        <section id="restaurants" class="section">
+            <h2>Popular Restaurants</h2>
+            <div id="restaurants-grid" class="restaurants-grid">
+                <!-- Restaurants loaded here -->
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="section" style="display: none;">
+            <div class="menu-header">
+                <h2 id="restaurant-name"></h2>
+                <button class="btn-back" onclick="goBackToRestaurants()">← Back</button>
+            </div>
+            <div id="menu-items" class="menu-items">
+                <!-- Menu items loaded here -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart-section" class="section" style="display: none;">
+            <h2>Your Cart</h2>
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items displayed here -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee:</span>
+                    <span id="delivery-fee">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+            <form id="checkout-form" class="checkout-form">
+                <h3>Delivery Details</h3>
+                <input type="text" id="customer-name" placeholder="Full Name" required>
+                <input type="email" id="customer-email" placeholder="Email Address" required>
+                <input type="tel" id="customer-phone" placeholder="Phone Number" required>
+                <textarea id="customer-address" placeholder="Delivery Address" required rows="3"></textarea>
+                <button type="submit" class="btn-primary">Place Order</button>
+            </form>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders-section" class="section" style="display: none;">
+            <h2>Your Orders</h2>
+            <div id="orders-list" class="orders-list">
+                <!-- Orders displayed here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div id="item-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="item-details">
+                <!-- Item details loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
