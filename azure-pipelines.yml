@@ -1,0 +1,60 @@
+# Maven
+# Build your Java project and run tests with Apache Maven.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/java
+
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+# variables:
+#     webappname:'javamaven'
+
+stages:
+  - stage: Build
+    displayName: 'Build Stage'
+    jobs:
+    - job: mavenpackagepublish
+      pool:
+        vmImage: 'ubuntu-latest'
+      steps:
+      - task: Maven@4
+        inputs:
+          azureSubscription: 'Azure subscription 1(cd664344-989d-4776-bddb-134b43689560)'
+          mavenPomFile: 'pom.xml'
+          goals: 'clean package'
+          publishJUnitResults: true
+          testResultsFiles: '**/surefire-reports/TEST-*.xml'
+          javaHomeOption: 'JDKVersion'
+          mavenVersionOption: 'Default'
+          mavenAuthenticateFeed: false
+          effectivePomSkip: false
+          sonarQubeRunAnalysis: false
+      - task: CopyFiles@2
+        inputs:
+          SourceFolder: '$(System.DefaultWorkingDirectory)/target'
+          Contents: '*.jar'
+          TargetFolder: '$(Build.ArtifactStagingDirectory)'
+      
+      - task: PublishPipelineArtifact@1
+        inputs:
+          targetPath: '$(Build.ArtifactStagingDirectory)'
+          artifact: 'drop'
+          publishLocation: 'pipeline'
+
+      - task: AzureRmWebAppDeployment@5
+        inputs:
+          ConnectionType: 'AzureRM'
+          azureSubscription: 'Azure subscription 1(cd664344-989d-4776-bddb-134b43689560)'
+          appType: 'webAppLinux'
+          WebAppName: 'javamaven'
+          packageForLinux: '$(System.DefaultWorkingDirectory)/target/*.jar'
+          RuntimeStack: 'JAVA|21-java21'
+          DeploymentTypeLinux: 'zipDeploy'
+
+      
+        
+
+#Link for Git HUB->  https://github.com/Bharathreddyd3297/blinkitjava-app/tree/main/myapp
